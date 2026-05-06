@@ -1,4 +1,4 @@
-﻿using System;
+﻿﻿using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Windows.Forms;
@@ -11,17 +11,21 @@ namespace ScreenSaver
         private readonly bool _isPreviewMode;
         private readonly bool _showSeconds = false;
 
-        private const int SplitWidth = 4;
-        private const double BoxSeparationPercent = 0.05; // ie. 5%
+        // Replaced SplitWidth constant with dynamic thickness
+        private readonly int _lineThickness;
+        private readonly int _textScale;
+        
+        private const double BoxSeparationPercent = 0.09; // ie. 5%
 
         private Font _largeFont;
         private Font _smallFont;
 
-        private Font LargeFont => _largeFont ?? (_largeFont = new Font(FontFamily, _boxSize.Percent(85), FontStyle.Bold, GraphicsUnit.Pixel));
+        // Multiply the base font size by our textScale percentage
+        private Font LargeFont => _largeFont ?? (_largeFont = new Font(FontFamily, (_boxSize.Percent(85) * _textScale) / 100f, FontStyle.Bold, GraphicsUnit.Pixel));
         private Font SmallFont => _smallFont ?? (_smallFont = new Font(FontFamily, _boxSize.Percent(9), FontStyle.Bold, GraphicsUnit.Pixel));
 
         private readonly Brush _fontBrush = new SolidBrush(Color.FromArgb(255, 183, 183, 183));
-        private readonly Pen _splitPen = new Pen(Color.Black, SplitWidth);
+        private readonly Pen _splitPen;
 
         private readonly int _boxSize;
         private readonly int _separatorWidth;
@@ -30,17 +34,23 @@ namespace ScreenSaver
 
         private const bool DrawGuideLines = false;
 
-
-        public CurrentTimeScreen(Form form, bool display24HourTime, bool isPreviewMode, int scalePercent)
+        // Added textScale and lineThickness parameters with default fallbacks
+        public CurrentTimeScreen(Form form, bool display24HourTime, bool isPreviewMode, int scalePercent, int textScale = 100, int lineThickness = 4)
         {
             _display24HourTime = display24HourTime;
             _isPreviewMode = isPreviewMode;
             _form = form;
             
+            _textScale = textScale;
+            _lineThickness = lineThickness;
+            
+            // Initialize the pen with our custom thickness
+            _splitPen = new Pen(Color.Black, _lineThickness);
+            
             // The border is between 5% and 30% of the screen
             //  * A scale of 0 = 5% 
             //  * A scale of 100 = 30%
-            var borderPercent = (100 - scalePercent) / 4 + 5;
+            var borderPercent = (100 - scalePercent) / 4 + 1;
             
             var boxSizeWidth = CalcBoxSize(form.Width, borderPercent, 2);
             var boxSizeHeight = CalcBoxSize(form.Height, borderPercent, 1);
@@ -103,7 +113,7 @@ namespace ScreenSaver
         
         private void DrawBox(Rectangle rect)
         {
-            var radius = rect.Width / 20;
+            var radius = rect.Width / 10;
             using (var path = RoundedRectangle.Create(rect, radius))
             using (var brush = new LinearGradientBrush(rect,
                 BackColorTop,
@@ -113,7 +123,7 @@ namespace ScreenSaver
             }
         }
         
-        private void DrawTextInRect(Rectangle rect, string s, string topString = null, string bottomString = null)
+       private void DrawTextInRect(Rectangle rect, string s, string topString = null, string bottomString = null)
         {
             var diff = rect.Width / 10;
             
@@ -121,22 +131,55 @@ namespace ScreenSaver
             var xOffset = rect.Width.Percent(1);
             var yOffset = rect.Height.Percent(4);
             
-            var textRect = new Rectangle(rect.Left - diff + xOffset, rect.Y + yOffset, rect.Width + diff * 2, rect.Height);
+            // Trick GDI+ by creating a massive bounding box. 
+            // Expanding equally in all directions keeps the text perfectly centered
+            // while giving it unlimited room to render without getting clipped.
+            var expand = rect.Height; 
+            
+            var textRect = new Rectangle(
+                rect.Left - expand + xOffset, 
+                rect.Y - expand + yOffset, 
+                rect.Width + (expand * 2), 
+                rect.Height + (expand * 2)
+            );
 
-            if (DrawGuideLines)
-            {
-                Gfx.DrawRectangle(Pens.Red, textRect);
-            }
+            // if (DrawGuideLines)
+            // {
+            //     Gfx.DrawRectangle(Pens.Red, textRect);
+            // }
             
             // Draw the text
+           // Draw the text
             var stringFormat = new StringFormat
             {
                 Alignment = StringAlignment.Center, 
                 LineAlignment = StringAlignment.Center,
-                //FormatFlags = StringFormatFlags.NoWrap
+                FormatFlags = StringFormatFlags.NoWrap | StringFormatFlags.NoClip
             };
 
-            Gfx.DrawString(s, LargeFont, _fontBrush, textRect, stringFormat);
+            // If it's a 2-digit number, we split it and force the numbers closer together
+            if (s.Length == 2)
+            {
+                // This controls how much we squish them together. 
+                // 3% of the box width is a good Fliqlo-style overlap. Increase this to squish more!
+                var squish = (int)(rect.Width * 0.19); 
+
+                var formatLeft = new StringFormat(stringFormat) { Alignment = StringAlignment.Far };
+                var formatRight = new StringFormat(stringFormat) { Alignment = StringAlignment.Near };
+
+                // Draw left digit pushed right past the center
+                var rectLeft = new Rectangle(textRect.X, textRect.Y, (textRect.Width / 2) + squish, textRect.Height);
+                Gfx.DrawString(s[0].ToString(), LargeFont, _fontBrush, rectLeft, formatLeft);
+
+                // Draw right digit pushed left past the center
+                var rectRight = new Rectangle(textRect.X + (textRect.Width / 2) - squish, textRect.Y, (textRect.Width / 2) + squish, textRect.Height);
+                Gfx.DrawString(s[1].ToString(), LargeFont, _fontBrush, rectRight, formatRight);
+            }
+            else
+            {
+                // For single digits (like 1-9 in 12hr format), draw it normally
+                Gfx.DrawString(s, LargeFont, _fontBrush, textRect, stringFormat);
+            }
 
             if (topString != null)
             {
@@ -152,13 +195,14 @@ namespace ScreenSaver
             // Horizontal dividing line
             if (!_isPreviewMode)
             {
-                var y = rect.Y + (rect.Height / 2) - (SplitWidth / 2);
+                var y = rect.Y + (rect.Height / 2) - (_lineThickness / 2);
                 Gfx.DrawLine(_splitPen, rect.Left, y, rect.Right, y);
             }
             else
             {
-                var y = rect.Y + (rect.Height / 2);
-                Gfx.DrawLine(Pens.Black, rect.Left, y, rect.Right, y);
+                // Applying the custom thickness to the preview mode as well
+                var y = rect.Y + (rect.Height / 2) - (_lineThickness / 2);
+                Gfx.DrawLine(_splitPen, rect.Left, y, rect.Right, y);
             }
         }
     }

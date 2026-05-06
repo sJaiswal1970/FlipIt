@@ -1,4 +1,4 @@
-﻿namespace ScreenSaver
+﻿﻿namespace ScreenSaver
 {
     partial class SettingsForm
     {
@@ -57,8 +57,14 @@
             this.showDstIndicatorCheckBox = new System.Windows.Forms.CheckBox();
             this.label5 = new System.Windows.Forms.Label();
             this.label6 = new System.Windows.Forms.Label();
+            this.textScaleLabel = new System.Windows.Forms.Label();
+            this.textScaleNumericUpDown = new System.Windows.Forms.NumericUpDown();
+            this.lineThicknessLabel = new System.Windows.Forms.Label();
+            this.lineThicknessNumericUpDown = new System.Windows.Forms.NumericUpDown();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.scaleTrackBar)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.textScaleNumericUpDown)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.lineThicknessNumericUpDown)).BeginInit();
             this.SuspendLayout();
             // 
             // okButton
@@ -89,7 +95,7 @@
             // displayNothingRadioButton
             // 
             this.displayNothingRadioButton.AutoSize = true;
-            this.displayNothingRadioButton.Location = new System.Drawing.Point(120, 243);
+            this.displayNothingRadioButton.Location = new System.Drawing.Point(120, 303);
             this.displayNothingRadioButton.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.displayNothingRadioButton.Name = "displayNothingRadioButton";
             this.displayNothingRadioButton.Size = new System.Drawing.Size(73, 21);
@@ -102,7 +108,7 @@
             // displayCurrentTimeRadioButton
             // 
             this.displayCurrentTimeRadioButton.AutoSize = true;
-            this.displayCurrentTimeRadioButton.Location = new System.Drawing.Point(120, 272);
+            this.displayCurrentTimeRadioButton.Location = new System.Drawing.Point(120, 332);
             this.displayCurrentTimeRadioButton.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.displayCurrentTimeRadioButton.Name = "displayCurrentTimeRadioButton";
             this.displayCurrentTimeRadioButton.Size = new System.Drawing.Size(98, 21);
@@ -115,7 +121,7 @@
             // displayWorldTimesRadioButton
             // 
             this.displayWorldTimesRadioButton.AutoSize = true;
-            this.displayWorldTimesRadioButton.Location = new System.Drawing.Point(120, 301);
+            this.displayWorldTimesRadioButton.Location = new System.Drawing.Point(120, 361);
             this.displayWorldTimesRadioButton.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.displayWorldTimesRadioButton.Name = "displayWorldTimesRadioButton";
             this.displayWorldTimesRadioButton.Size = new System.Drawing.Size(99, 21);
@@ -132,7 +138,7 @@
             this.worldTimesListView.HeaderStyle = System.Windows.Forms.ColumnHeaderStyle.None;
             this.worldTimesListView.HideSelection = false;
             this.worldTimesListView.LabelEdit = true;
-            this.worldTimesListView.Location = new System.Drawing.Point(225, 301);
+            this.worldTimesListView.Location = new System.Drawing.Point(225, 361);
             this.worldTimesListView.MultiSelect = false;
             this.worldTimesListView.Name = "worldTimesListView";
             this.worldTimesListView.Size = new System.Drawing.Size(247, 145);
@@ -180,7 +186,7 @@
             // selectedScreenNameLabel
             // 
             this.selectedScreenNameLabel.AutoSize = true;
-            this.selectedScreenNameLabel.Location = new System.Drawing.Point(117, 213);
+            this.selectedScreenNameLabel.Location = new System.Drawing.Point(117, 273);
             this.selectedScreenNameLabel.Name = "selectedScreenNameLabel";
             this.selectedScreenNameLabel.Size = new System.Drawing.Size(47, 17);
             this.selectedScreenNameLabel.TabIndex = 6;
@@ -207,7 +213,7 @@
             // githubLinkLabel
             // 
             this.githubLinkLabel.AutoSize = true;
-            this.githubLinkLabel.Location = new System.Drawing.Point(165, 510);
+            this.githubLinkLabel.Location = new System.Drawing.Point(165, 570);
             this.githubLinkLabel.Name = "githubLinkLabel";
             this.githubLinkLabel.Size = new System.Drawing.Size(212, 17);
             this.githubLinkLabel.TabIndex = 15;
@@ -246,7 +252,7 @@
             // 
             this.label4.AutoSize = true;
             this.label4.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.Location = new System.Drawing.Point(16, 186);
+            this.label4.Location = new System.Drawing.Point(16, 246);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(54, 17);
             this.label4.TabIndex = 4;
@@ -255,7 +261,7 @@
             // addLocationButton
             // 
             this.addLocationButton.CausesValidation = false;
-            this.addLocationButton.Location = new System.Drawing.Point(478, 448);
+            this.addLocationButton.Location = new System.Drawing.Point(478, 508);
             this.addLocationButton.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.addLocationButton.Name = "addLocationButton";
             this.addLocationButton.Size = new System.Drawing.Size(87, 30);
@@ -267,7 +273,7 @@
             // removeLocationButton
             // 
             this.removeLocationButton.CausesValidation = false;
-            this.removeLocationButton.Location = new System.Drawing.Point(478, 373);
+            this.removeLocationButton.Location = new System.Drawing.Point(478, 433);
             this.removeLocationButton.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.removeLocationButton.Name = "removeLocationButton";
             this.removeLocationButton.Size = new System.Drawing.Size(87, 30);
@@ -279,7 +285,7 @@
             // editLocationButton
             // 
             this.editLocationButton.CausesValidation = false;
-            this.editLocationButton.Location = new System.Drawing.Point(478, 335);
+            this.editLocationButton.Location = new System.Drawing.Point(478, 395);
             this.editLocationButton.Margin = new System.Windows.Forms.Padding(3, 4, 3, 4);
             this.editLocationButton.Name = "editLocationButton";
             this.editLocationButton.Size = new System.Drawing.Size(87, 30);
@@ -294,7 +300,7 @@
             this.screensListBox.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
             this.screensListBox.FormattingEnabled = true;
             this.screensListBox.ItemHeight = 65;
-            this.screensListBox.Location = new System.Drawing.Point(19, 213);
+            this.screensListBox.Location = new System.Drawing.Point(19, 273);
             this.screensListBox.Name = "screensListBox";
             this.screensListBox.Size = new System.Drawing.Size(85, 264);
             this.screensListBox.TabIndex = 5;
@@ -305,7 +311,7 @@
             // 
             this.citySearchTextBox.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.Suggest;
             this.citySearchTextBox.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.CustomSource;
-            this.citySearchTextBox.Location = new System.Drawing.Point(225, 452);
+            this.citySearchTextBox.Location = new System.Drawing.Point(225, 512);
             this.citySearchTextBox.Name = "citySearchTextBox";
             this.citySearchTextBox.Size = new System.Drawing.Size(247, 25);
             this.citySearchTextBox.TabIndex = 13;
@@ -317,7 +323,7 @@
             // 
             this.versionLabel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.versionLabel.AutoSize = true;
-            this.versionLabel.Location = new System.Drawing.Point(484, 510);
+            this.versionLabel.Location = new System.Drawing.Point(484, 570);
             this.versionLabel.Name = "versionLabel";
             this.versionLabel.Size = new System.Drawing.Size(81, 17);
             this.versionLabel.TabIndex = 18;
@@ -353,13 +359,54 @@
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(177, 17);
             this.label6.TabIndex = 21;
-            this.label6.Text = "Smaller                      Larger";
+            this.label6.Text = "Smaller                    Larger";
+            // 
+            // textScaleLabel
+            // 
+            this.textScaleLabel.AutoSize = true;
+            this.textScaleLabel.Location = new System.Drawing.Point(43, 170);
+            this.textScaleLabel.Name = "textScaleLabel";
+            this.textScaleLabel.Size = new System.Drawing.Size(95, 17);
+            this.textScaleLabel.TabIndex = 22;
+            this.textScaleLabel.Text = "Text Scale (%):";
+            // 
+            // textScaleNumericUpDown
+            // 
+            this.textScaleNumericUpDown.Location = new System.Drawing.Point(196, 168);
+            this.textScaleNumericUpDown.Maximum = new decimal(new int[] { 300, 0, 0, 0 });
+            this.textScaleNumericUpDown.Minimum = new decimal(new int[] { 10, 0, 0, 0 });
+            this.textScaleNumericUpDown.Name = "textScaleNumericUpDown";
+            this.textScaleNumericUpDown.Size = new System.Drawing.Size(60, 25);
+            this.textScaleNumericUpDown.TabIndex = 23;
+            this.textScaleNumericUpDown.Value = new decimal(new int[] { 100, 0, 0, 0 });
+            // 
+            // lineThicknessLabel
+            // 
+            this.lineThicknessLabel.AutoSize = true;
+            this.lineThicknessLabel.Location = new System.Drawing.Point(43, 200);
+            this.lineThicknessLabel.Name = "lineThicknessLabel";
+            this.lineThicknessLabel.Size = new System.Drawing.Size(126, 17);
+            this.lineThicknessLabel.TabIndex = 24;
+            this.lineThicknessLabel.Text = "Line Thickness (px):";
+            // 
+            // lineThicknessNumericUpDown
+            // 
+            this.lineThicknessNumericUpDown.Location = new System.Drawing.Point(196, 198);
+            this.lineThicknessNumericUpDown.Maximum = new decimal(new int[] { 20, 0, 0, 0 });
+            this.lineThicknessNumericUpDown.Name = "lineThicknessNumericUpDown";
+            this.lineThicknessNumericUpDown.Size = new System.Drawing.Size(60, 25);
+            this.lineThicknessNumericUpDown.TabIndex = 25;
+            this.lineThicknessNumericUpDown.Value = new decimal(new int[] { 4, 0, 0, 0 });
             // 
             // SettingsForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 17F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(577, 540);
+            this.ClientSize = new System.Drawing.Size(577, 600);
+            this.Controls.Add(this.lineThicknessNumericUpDown);
+            this.Controls.Add(this.lineThicknessLabel);
+            this.Controls.Add(this.textScaleNumericUpDown);
+            this.Controls.Add(this.textScaleLabel);
             this.Controls.Add(this.label3);
             this.Controls.Add(this.label6);
             this.Controls.Add(this.label5);
@@ -393,6 +440,8 @@
             this.panel1.ResumeLayout(false);
             this.panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.scaleTrackBar)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.textScaleNumericUpDown)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.lineThicknessNumericUpDown)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -426,5 +475,9 @@
         private System.Windows.Forms.CheckBox showDstIndicatorCheckBox;
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.Label label6;
+        private System.Windows.Forms.Label textScaleLabel;
+        private System.Windows.Forms.NumericUpDown textScaleNumericUpDown;
+        private System.Windows.Forms.Label lineThicknessLabel;
+        private System.Windows.Forms.NumericUpDown lineThicknessNumericUpDown;
     }
 }

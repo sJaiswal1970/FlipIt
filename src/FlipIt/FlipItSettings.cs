@@ -1,4 +1,4 @@
-﻿using System;
+﻿﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -16,6 +16,10 @@ namespace ScreenSaver
         public bool Display24HrTime { get; set; }
         public bool ShowDstIndicator { get; set; }
         public int Scale { get; set; } = 70;
+        
+        // New settings for text size and line thickness
+        public int TextScale { get; set; } = 100; 
+        public int LineThickness { get; set; } = 2;
 
         public List<ScreenSetting> ScreenSettings { get; set; } = new List<ScreenSetting>();
 
@@ -38,6 +42,10 @@ namespace ScreenSaver
                 settings.Display24HrTime = iniFile.GetBool("General", "Display24Hr", false);
                 settings.ShowDstIndicator = iniFile.GetBool("General", "ShowDstIndicator", true);
                 settings.Scale = iniFile.GetInt("General", "Scale", 70);
+                
+                // Load the new settings with safe fallbacks
+                settings.TextScale = iniFile.GetInt("General", "TextScale", 100);
+                settings.LineThickness = iniFile.GetInt("General", "LineThickness", 2);
             }
             else
             {
@@ -54,7 +62,6 @@ namespace ScreenSaver
                 var screenSetting = new ScreenSetting(screenNum, cleanDeviceName, screen.Bounds.Width, screen.Bounds.Height);
                 if (iniFile != null)
                 {
-                    // if (iniFile.SectionExists(screenSectionName))
                     if (iniFile.SectionExists(screenSectionName))
                     {
                         screenSetting.DisplayType = (DisplayType)iniFile.GetInt(screenSectionName, "DisplayType", (int)DisplayType.CurrentTime);
@@ -105,6 +112,10 @@ namespace ScreenSaver
             iniFile.SetBool("General", "Display24Hr", Display24HrTime);
             iniFile.SetBool("General", "ShowDstIndicator", ShowDstIndicator);
             iniFile.SetInt("General", "Scale", Scale);
+            
+            // Save the new settings
+            iniFile.SetInt("General", "TextScale", TextScale);
+            iniFile.SetInt("General", "LineThickness", LineThickness);
 
             foreach (var screenSetting in ScreenSettings)
             {

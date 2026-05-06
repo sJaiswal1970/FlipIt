@@ -1,4 +1,4 @@
-﻿/* Originally based on project by Frank McCown in 2010 */
+﻿﻿/* Originally based on project by Frank McCown in 2010 */
 
 using System;
 using System.Collections.Generic;
@@ -11,15 +11,15 @@ using ScreenSaver.Properties;
 
 namespace ScreenSaver
 {
-	public partial class SettingsForm : Form
+    public partial class SettingsForm : Form
     {
         private readonly FlipItSettings _settings;
         private readonly List<Location> _availableCities = new List<Location>();
         private readonly AutoCompleteStringCollection _cityAutoCompleteSource = new AutoCompleteStringCollection();
 
         public SettingsForm(FlipItSettings settings)
-		{
-			InitializeComponent();
+        {
+            InitializeComponent();
             _settings = settings;
 
             versionLabel.Text = $"Version {GetVersion()}";
@@ -34,19 +34,24 @@ namespace ScreenSaver
         private void SaveSettings()
         {
             _settings.Scale = scaleTrackBar.Value * 10;
+            
+            // Save our new text scale and line thickness settings
+            _settings.TextScale = (int)textScaleNumericUpDown.Value;
+            _settings.LineThickness = (int)lineThicknessNumericUpDown.Value;
+            
             _settings.Save();
         }
 
-		private void okButton_Click(object sender, EventArgs e)
-		{
+        private void okButton_Click(object sender, EventArgs e)
+        {
             SaveSettings();
-			Close();
-		}
+            Close();
+        }
 
-		private void cancelButton_Click(object sender, EventArgs e)
+        private void cancelButton_Click(object sender, EventArgs e)
         {
             Close();
-		}
+        }
 
         // TODO Need to find a way to allow an Esc to close the dropdown, but not then also close the dialog. In the short term, 
         // Esc never closes the dialog
@@ -75,6 +80,10 @@ namespace ScreenSaver
             showDstIndicatorCheckBox.Checked = _settings.ShowDstIndicator;
             
             scaleTrackBar.Value = _settings.Scale / 10;
+            
+            // Load our new text scale and line thickness settings into the UI controls
+            textScaleNumericUpDown.Value = _settings.TextScale;
+            lineThicknessNumericUpDown.Value = _settings.LineThickness;
 
             screensListBox.Items.Clear();
             foreach (var screen in _settings.ScreenSettings)
